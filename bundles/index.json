@@ -1,7 +1,18 @@
 {
  "contractVersion": "1.1",
- "created": "2026-11-28T17:42:43+00:00",
+ "created": "2026-11-29T18:05:51+00:00",
  "runs": [
+  {
+   "id": "live-20261129",
+   "kind": "live",
+   "init": "2026-11-29T00:00Z",
+   "status": "ok",
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ]
+  },
   {
    "id": "live-20261128",
    "kind": "live",
@@ -94,17 +105,6 @@
    "id": "live-20261120",
    "kind": "live",
    "init": "2026-11-20T00:00Z",
-   "status": "ok",
-   "models": [
-    "ifs",
-    "aifs",
-    "gfs"
-   ]
-  },
-  {
-   "id": "live-20261119",
-   "kind": "live",
-   "init": "2026-11-19T00:00Z",
    "status": "ok",
    "models": [
     "ifs",
