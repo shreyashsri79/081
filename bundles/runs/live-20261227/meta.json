@@ -1,12 +1,11 @@
 {
- "id": "live-20261217",
+ "id": "live-20261227",
  "kind": "live",
- "init": "2026-12-17T00:00Z",
- "status": "ok",
+ "init": "2026-12-27T00:00Z",
+ "status": "partial",
  "models": [
   "ifs",
-  "aifs",
-  "gfs"
+  "aifs"
  ],
  "grid": {
   "lat0": 6.0,
@@ -36,91 +35,83 @@
  "modelsByVar": {
   "t2m": [
    "ifs",
-   "aifs",
-   "gfs"
+   "aifs"
   ],
   "wind": [
    "ifs",
-   "aifs",
-   "gfs"
+   "aifs"
   ],
   "mslp": [
    "ifs",
-   "aifs",
-   "gfs"
+   "aifs"
   ],
   "rain": [
    "ifs",
-   "aifs",
-   "gfs"
+   "aifs"
   ]
  },
  "regime": {
   "season": "OND",
   "basis": "init",
-  "label": "Normal"
+  "label": "Western disturbance"
  },
  "rung": "B4",
  "steps": [
   {
    "name": "fetch ifs 00 UTC Day 1-10",
    "status": "ok",
-   "seconds": 35.57
+   "seconds": 28.32
   },
   {
    "name": "fetch aifs 00 UTC Day 1-10",
    "status": "ok",
-   "seconds": 32.16
+   "seconds": 24.02
   },
   {
-   "name": "fetch gfs 00 UTC Day 1-10",
-   "status": "ok",
-   "seconds": 12.09
+   "name": "fetch gfs",
+   "status": "failed",
+   "seconds": 425.81,
+   "note": "IncompleteRead(2985 bytes read)"
   },
   {
    "name": "fetch ifs 12 UTC 2 m temperature (heat wave)",
    "status": "ok",
-   "seconds": 11.91
+   "seconds": 5.77
   },
   {
    "name": "fetch aifs 12 UTC 2 m temperature (heat wave)",
    "status": "ok",
-   "seconds": 6.28
-  },
-  {
-   "name": "fetch gfs 12 UTC 2 m temperature (heat wave)",
-   "status": "ok",
-   "seconds": 8.23
+   "seconds": 5.05
   },
   {
    "name": "verify 30 earlier forecasts against the IFS analysis; update online weights (B4)",
    "status": "ok",
-   "seconds": 0.27
+   "seconds": 0.14
   },
   {
    "name": "blend (B4) + extreme probabilities",
    "status": "ok",
-   "seconds": 0.13
+   "seconds": 0.06
   },
   {
    "name": "write bundle",
    "status": "ok",
-   "seconds": 108.87
+   "seconds": 492.59
   }
  ],
  "provenance": "measured",
  "notes": [
-  "Live run: IFS, AIFS, GFS 00 UTC forecasts, averaged onto the 1.5\u00b0 training grid.",
-  "Weights start from learned training skill (IFS <- HRES, AIFS <- GraphCast) and move toward each model's own live record as days are verified (B4, ~20-day memory; each model's mean error against the analysis is removed first, so only its random error shapes the weights). GFS has no training counterpart: it starts from HRES skill with 1.5x the error, so it carries little weight until its own verified days accumulate.",
-  "Verified days behind today's weights (mean over cells and leads): t2m 15.2, wind 15.2, mslp 15.2. Rain has no live truth: training prior only.",
+  "Live run: IFS, AIFS 00 UTC forecasts, averaged onto the 1.5\u00b0 training grid.",
+  "Weights start from learned training skill (IFS <- HRES, AIFS <- GraphCast) and move toward each model's own live record as days are verified (B4, ~20-day memory; each model's mean error against the analysis is removed first, so only its random error shapes the weights).",
+  "Verified days behind today's weights (mean over cells and leads): t2m 17.1, wind 17.1, mslp 17.1. Rain has no live truth: training prior only.",
   "Live truth is the IFS analysis (step 0), which favours IFS; hindcast scorecards use ERA5 / CHIRPS.",
   "Bias correction: IFS uses the HRES seasonal bias; the other models are not bias-corrected.",
   "Rain weights over the sea are equal (rain truth is land only, so there is no learned skill there).",
   "Extremes: each live model votes at its training counterpart's quantile threshold; calibrated on training years for the IFS/AIFS pair.",
-  "Regime of the init day: Normal (same rules and ERA5 2003-2017 climatology as the hindcasts; live proxies: yesterday's Day-1 blended rain and afternoon temperature, today's IFS analysis pressure; z-scores cmz_rain -0.4, nw_rain +0.7, heat_t2m -1.8, bay_mslp_min +0.4). Weights do not depend on it: regime weights gave no held-out gain.",
-  "Live verification t2m (RMSE \u00b0C, Day 1, 35 day(s) vs IFS analysis): blend 0.91, ifs 0.57, aifs 1.09, gfs 1.84.",
-  "Live verification wind (RMSE m/s, Day 1, 35 day(s) vs IFS analysis): blend 0.49, ifs 0.54, aifs 0.52, gfs 1.01.",
-  "Live verification mslp (RMSE hPa, Day 1, 35 day(s) vs IFS analysis): blend 0.67, ifs 0.79, aifs 0.71, gfs 2.20."
+  "Regime of the init day: Western disturbance (same rules and ERA5 2003-2017 climatology as the hindcasts; live proxies: yesterday's Day-1 blended rain and afternoon temperature, today's IFS analysis pressure; z-scores cmz_rain -0.4, nw_rain +4.4, heat_t2m +0.2, bay_mslp_min +1.2). Weights do not depend on it: regime weights gave no held-out gain.",
+  "Live verification t2m (RMSE \u00b0C, Day 1, 45 day(s) vs IFS analysis): blend 0.91, ifs 0.58, aifs 1.12, gfs 1.86.",
+  "Live verification wind (RMSE m/s, Day 1, 45 day(s) vs IFS analysis): blend 0.48, ifs 0.53, aifs 0.52, gfs 1.01.",
+  "Live verification mslp (RMSE hPa, Day 1, 45 day(s) vs IFS analysis): blend 0.67, ifs 0.82, aifs 0.74, gfs 2.57."
  ],
  "extremes": [
   {
@@ -186,7 +177,7 @@
    "short": "Heat wave",
    "threshold": "IMD heat-wave rule on 12 UTC 2 m temperature, 2 consecutive days",
    "available": true,
-   "note": "IMD rule applied per 1.5\u00b0 cell to 12 UTC (17:30 IST) 2 m temperature; normal = ERA5 1990-2019 12 UTC climatology; hills = orography >= 1000 m, coast = cells touching the sea; stations -> cells. A cell mean at 17:30 IST runs below station Tmax, so absolute thresholds trigger less often than at stations. Probability = temperature weights of the models meeting the rule; uncalibrated. Models: IFS, AIFS, GFS. Day 1 is checked against yesterday's afternoon from the previous live run."
+   "note": "IMD rule applied per 1.5\u00b0 cell to 12 UTC (17:30 IST) 2 m temperature; normal = ERA5 1990-2019 12 UTC climatology; hills = orography >= 1000 m, coast = cells touching the sea; stations -> cells. A cell mean at 17:30 IST runs below station Tmax, so absolute thresholds trigger less often than at stations. Probability = temperature weights of the models meeting the rule; uncalibrated. Models: IFS, AIFS. Day 1 is checked against yesterday's afternoon from the previous live run."
   },
   {
    "id": "heat_severe",
@@ -195,7 +186,7 @@
    "short": "Severe heat",
    "threshold": "IMD severe heat-wave rule on 12 UTC 2 m temperature, 2 consecutive days",
    "available": true,
-   "note": "IMD rule applied per 1.5\u00b0 cell to 12 UTC (17:30 IST) 2 m temperature; normal = ERA5 1990-2019 12 UTC climatology; hills = orography >= 1000 m, coast = cells touching the sea; stations -> cells. A cell mean at 17:30 IST runs below station Tmax, so absolute thresholds trigger less often than at stations. Probability = temperature weights of the models meeting the rule; uncalibrated. Models: IFS, AIFS, GFS. Day 1 is checked against yesterday's afternoon from the previous live run."
+   "note": "IMD rule applied per 1.5\u00b0 cell to 12 UTC (17:30 IST) 2 m temperature; normal = ERA5 1990-2019 12 UTC climatology; hills = orography >= 1000 m, coast = cells touching the sea; stations -> cells. A cell mean at 17:30 IST runs below station Tmax, so absolute thresholds trigger less often than at stations. Probability = temperature weights of the models meeting the rule; uncalibrated. Models: IFS, AIFS. Day 1 is checked against yesterday's afternoon from the previous live run."
   }
  ],
  "_x": {
@@ -216,9 +207,9 @@
   "nSeason": {},
   "nRegime": {},
   "nOnline": {
-   "t2m": 15.2,
-   "wind": 15.2,
-   "mslp": 15.2,
+   "t2m": 17.1,
+   "wind": 17.1,
+   "mslp": 17.1,
    "rain": 0.0
   },
   "extremeCalibrated": true,
@@ -226,15 +217,14 @@
   "modelFile": "/kaggle/working/artifacts",
   "t12Models": [
    "ifs",
-   "aifs",
-   "gfs"
+   "aifs"
   ],
-  "regime": "normal",
+  "regime": "western_disturbance",
   "regimeZ": {
-   "cmz_rain": -0.41,
-   "nw_rain": 0.71,
-   "heat_t2m": -1.81,
-   "bay_mslp_min": 0.37
+   "cmz_rain": -0.39,
+   "nw_rain": 4.4,
+   "heat_t2m": 0.2,
+   "bay_mslp_min": 1.2
   },
   "regimeMissing": [],
   "uncalibrated": [
@@ -245,6 +235,6 @@
    "heat": "IMD rule per model on 12 UTC 2 m temperature; probability = temperature weights of the models meeting it (uncalibrated)",
    "heat_severe": "IMD rule per model on 12 UTC 2 m temperature; probability = temperature weights of the models meeting it (uncalibrated)"
   },
-  "created": "2026-12-17T15:58:46+00:00"
+  "created": "2026-12-27T16:34:42+00:00"
  }
 }
